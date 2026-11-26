@@ -9,7 +9,7 @@ app = Flask(__name__)
 
 def get_api_key():
     """Fetch the Google API key from environment variables."""
-    api_key = os.getenv('GOOGLE_API_KEY', 'AIzaSyC4DzQ-Pqsou_7GZfprZiw_-mJRpAi9akE') 
+    api_key = os.getenv('GOOGLE_API_KEY') 
     return api_key
 
 

@@ -8,5 +8,5 @@
 # # CORS(app)  # Enable CORS for all routes
 
 # # Set your Google Maps API key here
-# API_KEY = 'AIzaSyC4DzQ-Pqsou_7GZfprZiw_-mJRpAi9akE'
+# API_KEY = os.getenv('GOOGLE_API_KEY')
 
