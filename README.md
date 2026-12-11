@@ -1,75 +1,27 @@
 # DineSmart
 
-Enhance Marriott's guest experience by offering curated nearby restaurant recommendations using Hilton's location-based API data. By leveraging this API, Marriott can provide relevant dining suggestions, creating an enhanced guest experience and increasing satisfaction without compromising loyalty to Marriott's brand.
+A hackathon prototype (CodeFest) that recommends nearby restaurants to hotel guests. Built with a teammate, [notjameskang](https://github.com/notjameskang).
 
-## Problem
-Hotel guests often struggle to find quality dining options near their hotel. Concierge recommendations are limited and may not match guest preferences. Marriott wanted to enhance guest experience by providing personalized, data-driven restaurant recommendations without building their own location database.
+> **Status: prototype.** It is not connected to any hotel company or hotel API. `restaurants.csv` is made-up sample data.
 
-## Solution
-DineSmart integrates Hilton's location-based API to fetch nearby restaurants, filters and ranks them by relevance (cuisine, distance, ratings, price), and presents curated recommendations through a clean interface. Guests get personalized dining options; Marriott enhances experience without compromising brand loyalty.
+## What's here
 
-## Tech Stack
-- **Language**: JavaScript (ES6+)
-- **API Integration**: Hilton Location-Based API (REST)
-- **Data Processing**: Client-side filtering, sorting, ranking algorithms
-- **UI**: Vanilla JS + CSS (lightweight, no framework)
-- **Deployment**: Static hosting (GitHub Pages / Netlify / Vercel)
+- `DineSmart/` is the front end (React + Vite): a short preference survey and a results view.
+- `DineSmart/dinesmart/questionnare/codefest.py` is a small Flask app that looks up restaurants with the Google Places API.
+- `restaurants.csv` is fake sample data (names, addresses and ratings are invented).
 
-## Demo
-*Demo environment requires Hilton API credentials. Contact for access.*
+## Running it
 
-## Installation
-```bash
-git clone https://github.com/itskunal23/DineSmart.git
-cd DineSmart
-# Open index.html in browser or serve locally
-npx serve .
-# or
-python3 -m http.server 8000
-```
+The Flask app needs a Google Places API key. Keep the key in an environment variable or an untracked file; never commit it. Set `GOOGLE_API_KEY` in your environment. There is no hosted demo.
 
-## Usage
-```bash
-# Configure API credentials
-cp config.example.js config.js
-# Edit config.js with your Hilton API key
+## Not built
 
-# Serve locally
-npx serve .
-# Visit http://localhost:3000
-```
-
-## Architecture
-```
-├── index.html          # Main entry point
-├── css/
-│   └── styles.css      # Responsive styling
-├── js/
-│   ├── api.js          # Hilton API client
-│   ├── filters.js      # Cuisine, distance, rating filters
-│   ├── ranking.js      # Recommendation scoring algorithm
-│   ├── ui.js           # DOM rendering, user interactions
-│   └── main.js         # App initialization
-├── config.example.js   # Template for API credentials
-└── assets/             # Images, icons
-```
-
-## API Integration
-- **Endpoint**: `https://api.hilton.com/v1/locations/nearby`
-- **Auth**: API Key (header: `X-API-Key`)
-- **Params**: `lat`, `lng`, `radius`, `categories`
-- **Response**: Restaurant objects with name, address, cuisine, rating, price level, distance
-
-## Ranking Algorithm
-```
-score = (rating_weight * normalized_rating) 
-      + (distance_weight * inverse_distance) 
-      + (popularity_weight * review_count)
-      + (cuisine_match_weight * cuisine_preference)
-```
+Hotel-brand integrations, ranking beyond the survey filters, tests and deployment.
 
 ## Contributing
-PRs welcome for algorithm improvements, UI enhancements, or additional data sources. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+It is a finished hackathon project and not actively maintained. Issues and forks are welcome.
 
 ## License
-MIT © Kunal Goenka
+
+MIT, see [LICENSE](LICENSE).
