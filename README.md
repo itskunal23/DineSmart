@@ -12,7 +12,7 @@ A hackathon prototype (CodeFest) that recommends nearby restaurants to hotel gue
 
 ## Running it
 
-The Flask app needs a Google Places API key. Keep the key in an environment variable or an untracked file; never commit it. See the source for the variable it expects. There is no hosted demo.
+The Flask app needs a Google Places API key. Keep the key in an environment variable or an untracked file; never commit it. Set `GOOGLE_API_KEY` in your environment. There is no hosted demo.
 
 ## Not built
 
